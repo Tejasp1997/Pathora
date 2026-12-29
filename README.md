@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Journey Studio
 
 Privacy-first Google Maps Timeline visualizer and journey studio.
@@ -91,7 +90,3 @@ docker compose -f deployment/docker-compose.yml up --build
 - No raw GPS coordinates are logged, sent to analytics, or placed in URLs.
 - Synthetic/sanitized fixtures only are stored in `fixtures/`.
 - All future database schema changes use Django migrations.
-=======
-# Pathora
-Turn your location history into beautiful maps, animated memories, and cinematic travel video
->>>>>>> c7fdbfb2fbd46fba4b5b3a237f1c61083fe2af87
