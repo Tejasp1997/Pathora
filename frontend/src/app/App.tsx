@@ -1,11 +1,12 @@
 import { useState } from "react";
+import { AnalyticsDashboard } from "../features/analytics/components/AnalyticsDashboard.tsx";
 import { MapExplorer } from "../features/map/components/MapExplorer.tsx";
 import { SYNTHETIC_DEMO_JSON } from "../features/map/mocks/demoTimeline.ts";
 import { ImportReportCard } from "../features/upload/components/ImportReportCard.tsx";
 import { UploadPanel } from "../features/upload/components/UploadPanel.tsx";
 import { useTimelineWorker } from "../features/upload/hooks/useTimelineWorker.ts";
 
-type ActiveTab = "upload" | "map";
+type ActiveTab = "upload" | "map" | "analytics";
 
 export function App() {
   const { status, fileMeta, timeline, error, parseFile, parseRawText, reset } =
@@ -49,6 +50,14 @@ export function App() {
           >
             Explore Map
           </button>
+          <button
+            type="button"
+            className={`nav-tab ${activeTab === "analytics" ? "active" : ""}`}
+            onClick={() => setActiveTab("analytics")}
+            disabled={!timeline}
+          >
+            Travel Statistics
+          </button>
         </nav>
       </header>
 
@@ -75,6 +84,7 @@ export function App() {
         )}
 
         {activeTab === "map" && timeline && <MapExplorer timeline={timeline} />}
+        {activeTab === "analytics" && timeline && <AnalyticsDashboard timeline={timeline} />}
       </main>
     </div>
   );
